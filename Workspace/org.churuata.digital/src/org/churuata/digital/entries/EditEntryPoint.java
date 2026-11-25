@@ -2,13 +2,14 @@ package org.churuata.digital.entries;
 
 import java.util.concurrent.TimeUnit;
 
+import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.base.Entries;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.session.SessionStore;
 import org.churuata.digital.ui.views.EditChuruataComposite;
 import org.condast.commons.data.latlng.LatLng;
 import org.condast.commons.data.user.ILoginUser;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.js.commons.ui.utils.RWTUtils;
 import org.condast.js.commons.ui.widgets.entry.AbstractRestEntryPoint;
@@ -59,7 +60,8 @@ public class EditEntryPoint extends AbstractRestEntryPoint<SessionStore>{
 
 	@Override
 	protected boolean postProcess(Composite parent) {
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String context = config.getServerContext();
 		SessionStore store = getData();
 

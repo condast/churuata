@@ -2,6 +2,8 @@ package org.churuata.digital.base;
 
 import java.util.ArrayList;
 import java.util.Collection;
+
+import org.churuata.digital.core.IChuruataContext;
 import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.core.AbstractLoginClient;
 import org.condast.commons.jpa.authentication.core.AuthenticationEvent;
@@ -17,7 +19,7 @@ public class AuthenticationDispatcher extends AbstractLoginClient{
 	private IAuthenticationListener listener = e -> onNotificationEvent(e);
 
 	public AuthenticationDispatcher() {
-		super();
+		super( IChuruataContext.S_CHURUATA_CONTEXT );
 		this.users = new ArrayList<>();
 	}
 

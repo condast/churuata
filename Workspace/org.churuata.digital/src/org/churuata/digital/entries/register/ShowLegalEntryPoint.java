@@ -14,7 +14,7 @@ import org.condast.commons.jpa.na.model.IContactPerson;
 import org.condast.commons.legal.LegalUtils;
 import org.condast.commons.legal.LegalUtils.Version;
 import org.condast.commons.parser.AbstractResourceParser;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringStyler;
 import org.condast.js.commons.ui.utils.RWTUtils;
 import org.eclipse.rap.rwt.RWT;
@@ -187,7 +187,8 @@ public class ShowLegalEntryPoint extends AbstractWizardEntryPoint<Browser, Churu
 	@Override
 	protected void onButtonPressed(ChuruataOrganisationData data, SessionStore store) {
 		store.setData(null);
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String path = config.getServerContext() + Entries.S_HOME;
 		RWTUtils.jump( path );
 	}

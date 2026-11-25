@@ -22,7 +22,7 @@ import org.condast.commons.jpa.authentication.utils.AuthenticationUtils;
 import org.condast.commons.jpa.messaging.AbstractHttpRequest;
 import org.condast.commons.jpa.messaging.ResponseEvent;
 import org.condast.commons.legal.LegalUtils;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.IEditListener;
 import org.condast.js.commons.session.SessionEvent;
@@ -48,7 +48,8 @@ public class LoginEntryPoint extends AbstractChuruataEntryPoint<ChuruataOrganisa
 	
 	@Override
 	protected Composite createComposite(Composite parent) {
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		group = new AuthenticationGroup(parent, SWT.NONE);
 		group.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA_CONTEXT );
 		String path = LegalUtils.createLegalPath(config.getServerContext(), Entries.S_CHURUATA, "privacy");
@@ -67,7 +68,8 @@ public class LoginEntryPoint extends AbstractChuruataEntryPoint<ChuruataOrganisa
 	@Override
 	protected boolean prepare(Composite parent) {
 		setData(null);
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String context = config.getServerContext();
 		controller = new AuthenticationController( context + IRestPages.Pages.AUTH.toPath());
 		return true;

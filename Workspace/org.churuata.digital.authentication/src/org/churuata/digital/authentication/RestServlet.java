@@ -1,47 +1,46 @@
 package org.churuata.digital.authentication;
 
+import java.util.logging.Logger;
+
 import javax.servlet.Servlet;
-import javax.ws.rs.ApplicationPath;
 
 import org.churuata.digital.authentication.rest.AdminResource;
 import org.churuata.digital.authentication.rest.AuthenticationResource;
-import org.condast.commons.jpa.messaging.AbstractServletWrapper;
 import org.glassfish.jersey.server.ResourceConfig;
+import org.glassfish.jersey.server.ServerProperties;
 import org.glassfish.jersey.servlet.ServletContainer;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.ServiceScope;
+import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletName;
+import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletPattern;
 
 @Component(service = Servlet.class, 
-scope=ServiceScope.PROTOTYPE,
-property= "osgi.http.whiteboard.servlet.pattern=/" + RestServlet.S_CONTEXT_PATH + "/*")
-public class RestServlet extends AbstractServletWrapper {
+scope=ServiceScope.PROTOTYPE)
+@HttpWhiteboardServletName( RestServlet.S_SERVLET_NAME )
+@HttpWhiteboardServletPattern( RestServlet.S_SERVLET_PATTERN)
+public class RestServlet extends ServletContainer {
+	private static final long serialVersionUID = 1L;
 
 	//Same as alias in plugin.xml
 	public static final String S_CONTEXT_PATH = "churuatas/auth";
 
+	protected static final String S_SERVLET_NAME = S_CONTEXT_PATH + ".rest";
+	public static final String S_SERVLET_PATTERN = "/" + RestServlet.S_CONTEXT_PATH +"/*";//DON'T do this in the annotation!!!
+
+	private Logger logger = Logger.getLogger(RestServlet.class.getName());
+
 	public RestServlet() {
-		super( S_CONTEXT_PATH );
+		super( new RestApplication());
+		logger.info("STARTING REST SERVICE: " + this.getClass().getName()); 
 	}
 	
-	@Override
-	protected ServletContainer onCreateServlet(String contextPath) {
-		RestApplication resourceConfig = new RestApplication();
-		return new ServletContainer(resourceConfig);
-	}
+	private static class RestApplication extends ResourceConfig {
 
-	@ApplicationPath(S_CONTEXT_PATH)
-	private class RestApplication extends ResourceConfig {
-
-		//Loading classes is the safest way...
-		//in equinox the scanning of packages may not work
-		private RestApplication() {
-			try {
-				register( AuthenticationResource.class );
-				register( AdminResource.class );
-			}
-			catch( Exception ex ) {
-				ex.printStackTrace();
-			}
+		public RestApplication() {
+			super();
+			property(ServerProperties.WADL_FEATURE_DISABLE, true);
+			register( AuthenticationResource.class );
+			register( AdminResource.class );
 		}
 	}
 }

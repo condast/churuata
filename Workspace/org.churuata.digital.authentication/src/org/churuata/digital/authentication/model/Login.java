@@ -40,7 +40,9 @@ public class Login implements ILoginUser, Serializable {
 	@Column( nullable=true)
 	private String email;
 	
-	private boolean registered;
+	@Basic(optional = false)
+	@Column( nullable=false)
+	private long confirmation;
 
 	@Basic(optional = false)
 	@Column( nullable=false)
@@ -66,7 +68,7 @@ public class Login implements ILoginUser, Serializable {
 		this.updateDate = this.createDate;
 		security = new Random().nextLong();
 		this.confirmed = false;
-		this.registered = false;
+		this.confirmation = -1l;
 	}
 
 	@Override
@@ -105,16 +107,6 @@ public class Login implements ILoginUser, Serializable {
 
 	public void setEmail(String email) {
 		this.email = email;
-	}
-
-	@Override
-	public boolean isRegistered() {
-		return registered;
-	}
-
-	@Override
-	public void setRegistered(boolean registered) {
-		this.registered = registered;
 	}
 
 	@Override
@@ -212,5 +204,29 @@ public class Login implements ILoginUser, Serializable {
 	public int compareTo(ILoginUser arg0) {
 		long diff = id - arg0.getId();
 		return ( diff < 0)?-1: (diff>0)?1:0;
+	}
+
+	@Override
+	public boolean isRegistered(String domain) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public boolean setRegistered(String domain, boolean registered, long confirmation) {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public long getConfirmation() {
+		// TODO Auto-generated method stub
+		return 0;
+	}
+
+	@Override
+	public void setConfirmation(long confirmation) {
+		// TODO Auto-generated method stub
+		
 	}
 }

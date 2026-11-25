@@ -21,6 +21,7 @@ import org.condast.commons.jpa.authentication.core.IAuthenticationListener;
 import org.condast.commons.jpa.persistence.service.AbstractPersistencyService;
 import org.condast.commons.jpa.persistence.service.IPersistenceService;
 import org.condast.commons.jpa.persistence.service.TransactionManager;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringUtils;
 
 public class Dispatcher extends AbstractPersistencyService implements IPersistenceService<EntityManager>{
@@ -38,6 +39,8 @@ public class Dispatcher extends AbstractPersistencyService implements IPersisten
 	private Collection<IAuthenticationListener> listeners;
 	
 	private Map<Long, LoginData> confirmation;
+	
+	private IConfig config;
 
 	private Dispatcher(  ) {
 		super( S_CHURUATA_SERVICE_ID, S_CHURUATA_SERVICE );
@@ -48,6 +51,14 @@ public class Dispatcher extends AbstractPersistencyService implements IPersisten
 
 	public static Dispatcher getInstance(){
 		return service;
+	}
+
+	public IConfig getConfig() {
+		return config;
+	}
+
+	public void setConfig(IConfig config) {
+		this.config = config;
 	}
 
 	public IAdmin getAdmin(ILoginUser user) {

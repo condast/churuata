@@ -11,7 +11,7 @@ import org.churuata.digital.ui.image.ChuruataImages;
 import org.churuata.digital.ui.map.OrganisationMapBrowser;
 import org.condast.commons.data.latlng.LatLng;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringUtils;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.IEditListener;
@@ -147,7 +147,8 @@ public class ActiveEntryPoint extends AbstractChuruataEntryPoint<ChuruataOrganis
 	@Override
 	protected boolean postProcess(Composite parent) {
 		super.postProcess(parent);
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		mapComposite.setInput(config.getServerContext());
 
 		mapComposite.locate();

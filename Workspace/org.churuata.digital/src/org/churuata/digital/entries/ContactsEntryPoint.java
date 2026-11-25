@@ -24,7 +24,7 @@ import org.condast.commons.jpa.na.model.IContact;
 import org.condast.commons.jpa.na.model.IContact.ContactTypes;
 import org.condast.commons.jpa.na.profile.IProfileData;
 import org.condast.commons.jpa.ui.na.contacts.ContactWidget;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.IEditListener;
 import org.condast.js.commons.session.AbstractSessionHandler;
@@ -117,7 +117,8 @@ public class ContactsEntryPoint extends AbstractChuruataEntryPoint<ChuruataOrgan
 	protected boolean postProcess(Composite parent) {
 		if( !super.postProcess(parent))
 			return false;
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String context = config.getServerContext();
 		controller = new WebController( context, IRestPages.Pages.CONTACT.toPath());
 		ContactWidget.createContactTypes( this.contactWidget, EnumSet.allOf(ContactTypes.class ));

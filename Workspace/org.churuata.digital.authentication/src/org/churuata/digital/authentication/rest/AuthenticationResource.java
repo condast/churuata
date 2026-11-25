@@ -131,7 +131,6 @@ public class AuthenticationResource{
 			t.open();
 			ILoginUser user = service.create(loginData.getNickName(), loginData.getPassword(), loginData.getEmail());
 			user.setSecurity(AuthenticationUtils.generateSecurityCode(user));
-			user.setRegistered(true);
 			dispatcher.addUser(user);
 			String str = AuthenticationUtils.createDictionaryString(user);
 			return Response.ok( str ).build();

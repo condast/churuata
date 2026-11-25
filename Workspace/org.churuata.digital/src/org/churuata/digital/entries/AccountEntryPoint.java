@@ -21,7 +21,7 @@ import org.condast.commons.jpa.messaging.AbstractHttpRequest;
 import org.condast.commons.jpa.messaging.ResponseEvent;
 import org.condast.commons.jpa.na.profile.IProfileData;
 import org.condast.commons.jpa.ui.na.person.ProfileComposite;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringUtils;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.IEditListener;
@@ -106,7 +106,8 @@ public class AccountEntryPoint extends AbstractChuruataEntryPoint<ChuruataOrgani
 	@Override
 	protected boolean postProcess(Composite parent) {
 		super.postProcess(parent);
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String context = config.getServerContext();
 
 		SessionStore store = getSessionStore();

@@ -16,10 +16,11 @@ import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 
+import org.churuata.digital.authentication.core.Dispatcher;
 import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.data.util.LoginData;
 import org.condast.commons.parser.AbstractResourceParser;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringStyler;
 
 
@@ -156,7 +157,8 @@ public class MailUtils {
 		@Override
 		protected String onHandleLabel(String id, Attributes attr) {
 			String result = null;
-			Config config = Config.getInstance();
+			Dispatcher dispatcher = Dispatcher.getInstance();
+			IConfig config = dispatcher.getConfig();
 			switch( Parameters.getParameter(id)) {
 			case NAME:
 				result = login.getNickName();

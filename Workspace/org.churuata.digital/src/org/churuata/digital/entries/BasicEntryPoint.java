@@ -7,6 +7,7 @@ import java.util.logging.Logger;
 
 import javax.servlet.http.HttpSession;
 
+import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.core.data.simple.SimpleOrganisationData;
 import org.churuata.digital.core.model.IOrganisation;
@@ -15,7 +16,7 @@ import org.churuata.digital.ui.map.MapBrowser;
 import org.condast.commons.data.latlng.LatLng;
 import org.condast.commons.jpa.messaging.AbstractHttpRequest;
 import org.condast.commons.jpa.messaging.ResponseEvent;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.EditEvent.EditTypes;
 import org.condast.commons.ui.controller.IEditListener;
@@ -61,7 +62,8 @@ public class BasicEntryPoint extends AbstractRestEntryPoint<ChuruataOrganisation
 
 	@Override
 	protected boolean postProcess(Composite parent) {
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		controller = new WebController();
 		controller.setInput(config.getServerContext(), IRestPages.Pages.ORGANISATION.toPath());
 		mapComposite.setInput(config.getServerContext());

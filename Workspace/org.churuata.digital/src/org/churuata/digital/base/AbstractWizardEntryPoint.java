@@ -3,7 +3,7 @@ package org.churuata.digital.base;
 import java.util.concurrent.TimeUnit;
 
 import org.churuata.digital.session.SessionStore;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.ui.player.PlayerImages;
 import org.eclipse.rap.rwt.RWT;
 import org.eclipse.swt.SWT;
@@ -89,7 +89,8 @@ public abstract class AbstractWizardEntryPoint<C extends Composite, D extends Ob
 
 	@Override
 	protected boolean postProcess( Composite parent) {
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String context = config.getServerContext();
 		SessionStore store = getSessionStore();
 		if( !onPostProcess(context, data, store))

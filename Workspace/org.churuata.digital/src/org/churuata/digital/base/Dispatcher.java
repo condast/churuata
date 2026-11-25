@@ -14,6 +14,7 @@ import org.condast.commons.jpa.authentication.core.AuthenticationEvent;
 import org.condast.commons.jpa.authentication.core.IAuthenticationListener;
 import org.condast.commons.jpa.authentication.http.AbstractDomainProvider;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringStyler;
 import org.condast.commons.strings.StringUtils;
 import org.condast.js.commons.ui.utils.RWTUtils;
@@ -28,10 +29,12 @@ public class Dispatcher {
 	
 	private Map<Long, IDomainProvider<SessionStore>> domains;
 	
+	private IConfig config;
+	
 	private AuthenticationDispatcher auth = AuthenticationDispatcher.getInstance();
 	private IAuthenticationListener listener = e -> onNotificationEvent(e);
 
-	public Dispatcher() {
+	private Dispatcher() {
 		super();
 		domains = new HashMap<>();
 		auth.addAuthenticationListener(listener);
@@ -41,6 +44,14 @@ public class Dispatcher {
 		return dispatcher;
 	}
 	
+	public IConfig getConfig() {
+		return config;
+	}
+
+	public void setConfig(IConfig config) {
+		this.config = config;
+	}
+
 	private void onNotificationEvent( AuthenticationEvent event ) {
 		try {
 			ILoginUser user = event.getUser();

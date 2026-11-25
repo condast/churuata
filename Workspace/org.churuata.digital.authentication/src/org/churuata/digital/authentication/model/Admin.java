@@ -126,4 +126,16 @@ public class Admin implements IAdmin, Serializable {
 		// TODO Auto-generated method stub
 		return 0;
 	}
+
+	@Override
+	public boolean isRegistered() {
+		// TODO Auto-generated method stub
+		return false;
+	}
+
+	@Override
+	public void setRegistered(boolean registered) {
+		// TODO Auto-generated method stub
+		
+	}
 }

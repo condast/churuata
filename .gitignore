@@ -5,6 +5,8 @@ features/
 plugins/
 obj/
 
+OSGI-INF/
+
 *.class
 *.tmp
 artifacts.jar

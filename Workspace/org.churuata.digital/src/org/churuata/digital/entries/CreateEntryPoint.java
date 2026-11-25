@@ -20,7 +20,7 @@ import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
 import org.condast.commons.jpa.messaging.AbstractHttpRequest;
 import org.condast.commons.jpa.messaging.ResponseEvent;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.IEditListener;
 import org.eclipse.rap.rwt.RWT;
@@ -104,7 +104,8 @@ public class CreateEntryPoint extends AbstractChuruataEntryPoint<ChuruataOrganis
 	protected boolean postProcess(Composite parent) {
 		if( !super.postProcess(parent))
 			return false;
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String context = config.getServerContext();
 
 		SessionStore store = getSessionStore();

@@ -2,12 +2,13 @@ package org.churuata.digital;
 
 import java.util.concurrent.TimeUnit;
 
+import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.session.SessionStore;
 import org.churuata.digital.ui.image.ChuruataImages;
 import org.churuata.digital.ui.map.OrganisationMapBrowser;
 import org.condast.commons.data.latlng.LatLng;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringUtils;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.js.commons.ui.utils.RWTUtils;
@@ -141,7 +142,8 @@ public class ActiveEntryPoint extends AbstractRestEntryPoint<SessionStore>{
 
 	@Override
 	protected boolean postProcess(Composite parent) {
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		mapComposite.setInput(config.getServerContext());
 		SessionStore store = super.getData();
 		LatLng selected = store.getSelected();

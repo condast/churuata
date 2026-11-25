@@ -23,7 +23,7 @@ import org.condast.commons.jpa.messaging.AbstractHttpRequest;
 import org.condast.commons.jpa.messaging.ResponseEvent;
 import org.condast.commons.jpa.na.data.OrganisationData;
 import org.condast.commons.jpa.na.profile.IProfileData;
-import org.condast.commons.preferences.config.Config;
+import org.condast.commons.project.IConfig;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.IEditListener;
 import org.condast.js.commons.ui.widgets.rwt.JumpController;
@@ -82,7 +82,8 @@ public class OrganisationsEntryPoint extends AbstractChuruataEntryPoint<Churuata
 
 	@Override
 	protected boolean postProcess(Composite parent) {
-		Config config = Config.getInstance();
+		Dispatcher dispatcher = Dispatcher.getInstance();
+		IConfig config = dispatcher.getConfig();
 		String context = config.getServerContext();
 		controller = new WebController( context, IRestPages.Pages.ORGANISATION);
 		this.tableViewer.addEditListener(listener);
