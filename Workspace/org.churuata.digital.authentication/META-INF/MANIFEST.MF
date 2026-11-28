@@ -7,7 +7,6 @@ Bundle-Activator: org.churuata.digital.authentication.Activator
 Bundle-Vendor: Condast
 Bundle-RequiredExecutionEnvironment: JavaSE-1.8
 Meta-Persistence: 
-Require-Bundle: com.mysql.jdbc;bundle-version="5.1.49"
 Import-Package: com.google.gson;version="2.6.2",
  javax.mail;version="[1.6.0,2.0.0)",
  javax.mail.internet;version="[1.6.0,2.0.0)",
@@ -16,7 +15,6 @@ Import-Package: com.google.gson;version="2.6.2",
  javax.ws.rs;version="2.0.1",
  javax.ws.rs.core;version="2.0.1",
  org.churuata.digital.core,
- org.churuata.digital.core.model,
  org.condast.commons,
  org.condast.commons.data.latlng,
  org.condast.commons.data.user,
@@ -27,7 +25,6 @@ Import-Package: com.google.gson;version="2.6.2",
  org.condast.commons.jpa.messaging,
  org.condast.commons.jpa.persistence.service,
  org.condast.commons.parser,
- org.condast.commons.preferences.config,
  org.condast.commons.project,
  org.condast.commons.strings,
  org.condast.commons.verification,
