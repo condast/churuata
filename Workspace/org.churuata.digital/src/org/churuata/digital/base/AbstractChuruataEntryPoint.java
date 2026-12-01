@@ -8,6 +8,7 @@ import java.util.logging.Logger;
 
 import javax.servlet.http.HttpSession;
 
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.session.SessionStore;
 import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
@@ -94,7 +95,7 @@ public abstract class AbstractChuruataEntryPoint<D extends Object> extends Abstr
 	}
 	
 	protected Locale onSetLocale() {
-		return new Locale( "nl", "NL" );
+		return Locale.of( "nl", "NL" );
 	}
 
 	protected boolean prepare(Composite parent) {
@@ -128,6 +129,7 @@ public abstract class AbstractChuruataEntryPoint<D extends Object> extends Abstr
 		this.message = message;
 	}
 
+	@SuppressWarnings("unused")
 	@Override
 	protected void createContents(Composite parent) {
 		try{
@@ -140,14 +142,14 @@ public abstract class AbstractChuruataEntryPoint<D extends Object> extends Abstr
 			parent.addDisposeListener( e->close());
 			handler = new RWTUiSessionHandler(parent.getDisplay());
 			//Set the RWT Locale
-			parent.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+			parent.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA );
 			Locale locale = onSetLocale();
 			RWT.setLocale(locale);
 			RWT.getUISession().setLocale(locale);
 			Locale.setDefault( locale );
 	        parent.setLayout(new FillLayout( SWT.VERTICAL));
 			Composite composite = createComposite(parent );
-			composite.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+			composite.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA );
 			composite.addDisposeListener(e->close());
 			createTimer(false, 1, TimeUnit.MILLISECONDS, this.startTime, this.rate);
 			if(!postProcess(parent)) {

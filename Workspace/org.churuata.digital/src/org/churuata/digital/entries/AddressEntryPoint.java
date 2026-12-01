@@ -6,8 +6,8 @@ import java.util.logging.Logger;
 
 import org.churuata.digital.base.AbstractWizardEntryPoint;
 import org.churuata.digital.base.Dispatcher;
-import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.core.data.ProfileData;
 import org.churuata.digital.core.rest.IRestPages;
@@ -73,7 +73,7 @@ public class AddressEntryPoint extends AbstractWizardEntryPoint<ChuruataAddressC
 	protected ChuruataAddressComposite onCreateComposite(Composite parent, int style) {
 		parent.setLayout( new GridLayout(1,false));
 		addressComposite = new ChuruataAddressComposite(parent, SWT.NONE );
-		addressComposite.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+		addressComposite.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA );
 		addressComposite.setLayoutData( new GridData( SWT.FILL, SWT.FILL, true, true ));
 		addressComposite.addEditListener( listener);
 		return addressComposite;

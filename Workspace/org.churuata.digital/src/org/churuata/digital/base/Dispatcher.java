@@ -8,36 +8,38 @@ import java.util.Random;
 
 import javax.servlet.http.HttpSession;
 
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.session.SessionStore;
 import org.condast.commons.data.user.ILoginUser;
-import org.condast.commons.jpa.authentication.core.AuthenticationEvent;
-import org.condast.commons.jpa.authentication.core.IAuthenticationListener;
 import org.condast.commons.jpa.authentication.http.AbstractDomainProvider;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
 import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringStyler;
 import org.condast.commons.strings.StringUtils;
+import org.condast.js.commons.freemarker.TemplateEngine;
+import org.condast.js.commons.rwt.IEntryPage;
+import org.condast.js.commons.rwt.RapUtils;
 import org.condast.js.commons.ui.utils.RWTUtils;
 import org.eclipse.rap.rwt.RWT;
 import org.eclipse.rap.rwt.client.service.StartupParameters;
 
 public class Dispatcher {
 
-	private static final String S_CHURUATA = "churuata";
-
+	private enum MenuList{
+		ASSETS,
+		MISSION,
+		LOGOFF;
+	}
+	
 	private static Dispatcher dispatcher = new Dispatcher();
 	
 	private Map<Long, IDomainProvider<SessionStore>> domains;
 	
 	private IConfig config;
 	
-	private AuthenticationDispatcher auth = AuthenticationDispatcher.getInstance();
-	private IAuthenticationListener listener = e -> onNotificationEvent(e);
-
 	private Dispatcher() {
 		super();
 		domains = new HashMap<>();
-		auth.addAuthenticationListener(listener);
 	}
 
 	public static Dispatcher getInstance() {
@@ -50,26 +52,6 @@ public class Dispatcher {
 
 	public void setConfig(IConfig config) {
 		this.config = config;
-	}
-
-	private void onNotificationEvent( AuthenticationEvent event ) {
-		try {
-			ILoginUser user = event.getUser();
-			IDomainProvider<SessionStore> domain = getDomain(user.getId(), user.getSecurity());
-			switch( event.getEvent()) {
-			case LOGIN:
-				if( domain == null )
-					domain = createDomain( user);
-				break;
-			case LOGOFF:
-				removeDomain(user.getId());
-				break;
-			default:
-				break;
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
 	}
 
 	/**
@@ -127,7 +109,19 @@ public class Dispatcher {
 				this.domains.remove(entry.getKey());
 		}
 	}
-	
+
+	public static String createMenu( long token ) {
+		StringBuilder builder = new StringBuilder();
+    	ApplicationDispatcher service = ApplicationDispatcher.getInstance();
+        String entry = IChuruataContext.S_CHURUATA_RAP_ENTRY + "/"; 
+		for( MenuList item: MenuList.values()) {
+			String list = service.hasEntryPoint(item.name())
+                    ? TemplateEngine.getMenuItem(StringStyler.firstUpperCaseString( item.name()), entry + item.name().toLowerCase(), token) : "";
+			builder.append( list);
+		}
+		return builder.toString();
+	}
+
 	public static boolean redirect( Entries.Pages page, long token ) {
 		return redirect( page.toPath(), token );
 	}
@@ -141,13 +135,25 @@ public class Dispatcher {
 		return RWTUtils.redirect( path );
 	}
 
-	@Deprecated //: Use org.condast.commons.messaging.ui.jump.Jumpcontroller instead
 	public static boolean jump( Entries.Pages page, long token ) {
 		if( token < 0 )
 			return false;
 		HttpSession session = RWT.getUISession().getHttpSession();
 		session.setAttribute( IDomainProvider.Attributes.TOKEN.name(), token);
 		return RWTUtils.redirect( page.toPath()  + "?" + IDomainProvider.Attributes.TOKEN.name().toLowerCase() + "=" + token );
+	}
+
+	public static void jump( String path, long token ) {
+		if( token < 0 )
+			return;
+		HttpSession session = RWT.getUISession().getHttpSession();
+		session.setAttribute( IDomainProvider.Attributes.TOKEN.name(), token);
+		RapUtils.jump( path );
+	}
+
+	public static void jump( IEntryPage page, long token ) {
+		String path = page.toPath()  + "?" + IDomainProvider.Attributes.TOKEN.name().toLowerCase() + "=" + token;
+		RapUtils.jump( path );
 	}
 
 	/**
@@ -174,7 +180,7 @@ public class Dispatcher {
 	public static IDomainProvider<SessionStore> createDomain( ILoginUser user ) {
 		Random random = new Random();
 		long token = Math.abs( random.nextLong() );
-		IDomainProvider<SessionStore> domain = dispatcher.createDomain( Dispatcher.S_CHURUATA, token, Entries.Pages.ACTIVE.name().toLowerCase());
+		IDomainProvider<SessionStore> domain = dispatcher.createDomain( IChuruataContext.S_CHURUATA, token, Entries.Pages.ACTIVE.name().toLowerCase());
 		domain.getData().setLoginUser(user);
 		return domain;
 	}
@@ -189,7 +195,7 @@ public class Dispatcher {
 	public static IDomainProvider<SessionStore> createDomain() {	
 		Random random = new Random();
 		long token = Math.abs( random.nextLong() );
-		return dispatcher.createDomain( S_CHURUATA , token, Entries.Pages.ACTIVE.name().toLowerCase());
+		return dispatcher.createDomain( IChuruataContext.S_CHURUATA , token, Entries.Pages.ACTIVE.name().toLowerCase());
 	}
 
 	public static IDomainProvider<SessionStore> getDomainProvider( StartupParameters service ) {

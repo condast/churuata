@@ -8,8 +8,8 @@ import java.util.logging.Logger;
 
 import org.churuata.digital.base.AbstractChuruataEntryPoint;
 import org.churuata.digital.base.Dispatcher;
-import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.core.data.ProfileData;
 import org.churuata.digital.core.rest.IRestPages;
@@ -78,7 +78,7 @@ public class ContactsEntryPoint extends AbstractChuruataEntryPoint<ChuruataOrgan
     protected Composite createComposite(Composite parent) {
         parent.setLayout(new GridLayout( 1, false ));
         contactWidget = new ContactWidget( parent, SWT.NONE);
- 		contactWidget.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+ 		contactWidget.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA );
  		contactWidget.setLayoutData( new GridData(SWT.FILL, SWT.FILL, true, false));
 		Group group = new Group( parent, SWT.NONE );
 		group.setText("Add Contact");

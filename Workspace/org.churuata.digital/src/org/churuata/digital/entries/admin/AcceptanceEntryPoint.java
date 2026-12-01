@@ -8,8 +8,8 @@ import java.util.logging.Logger;
 
 import org.churuata.digital.base.AbstractWizardEntryPoint;
 import org.churuata.digital.base.Dispatcher;
-import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.core.model.IOrganisation;
 import org.churuata.digital.core.rest.IRestPages;
@@ -61,7 +61,7 @@ public class AcceptanceEntryPoint extends AbstractWizardEntryPoint<Organisations
 	@Override
 	protected OrganisationsTableViewer onCreateComposite(Composite parent, int style) {
 		acceptTableViewer = new OrganisationsTableViewer(parent, SWT.NONE );
-		acceptTableViewer.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+		acceptTableViewer.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA_CONTEXT );
 		acceptTableViewer.setLayoutData( new GridData( SWT.FILL, SWT.FILL, true, true ));
 		acceptTableViewer.addEditListener(listener);
 		return acceptTableViewer;

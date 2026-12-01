@@ -10,8 +10,8 @@ import javax.servlet.http.HttpSession;
 
 import org.churuata.digital.base.AbstractWizardEntryPoint;
 import org.churuata.digital.base.Dispatcher;
-import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.rest.IRestPages;
 import org.churuata.digital.session.SessionStore;
 import org.churuata.digital.ui.admin.AdminTableViewer;
@@ -21,7 +21,6 @@ import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.data.util.LoginData;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
 import org.condast.commons.jpa.messaging.AbstractHttpRequest;
-import org.condast.commons.jpa.messaging.IHttpRequest.HttpStatus;
 import org.condast.commons.jpa.messaging.ResponseEvent;
 import org.condast.commons.ui.controller.EditEvent;
 import org.condast.commons.ui.controller.IEditListener;
@@ -67,7 +66,7 @@ public class AdminEntryPoint extends AbstractWizardEntryPoint<AdminTableViewer, 
 	@Override
 	protected AdminTableViewer onCreateComposite(Composite parent, int style) {
 		adminTableViewer = new AdminTableViewer(parent, SWT.NONE );
-		adminTableViewer.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+		adminTableViewer.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA );
 		adminTableViewer.setLayoutData( new GridData( SWT.FILL, SWT.FILL, true, true ));
 		adminTableViewer.addEditListener(listener);
 		return adminTableViewer;

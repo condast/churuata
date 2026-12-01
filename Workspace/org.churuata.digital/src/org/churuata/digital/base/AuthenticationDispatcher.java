@@ -1,80 +1,59 @@
 package org.churuata.digital.base;
 
-import java.util.ArrayList;
-import java.util.Collection;
+import java.util.HashMap;
+import java.util.Map;
 
 import org.churuata.digital.core.IChuruataContext;
 import org.condast.commons.data.user.ILoginUser;
-import org.condast.commons.jpa.authentication.core.AbstractLoginClient;
-import org.condast.commons.jpa.authentication.core.AuthenticationEvent;
-import org.condast.commons.jpa.authentication.core.IAuthenticationListener;
 import org.condast.commons.jpa.authentication.core.ILoginProvider;
 
-public class AuthenticationDispatcher extends AbstractLoginClient{
+public class AuthenticationDispatcher{
 
-	private Collection<ILoginUser> users;
-	
 	private static AuthenticationDispatcher dispatcher = new AuthenticationDispatcher();
 	
-	private IAuthenticationListener listener = e -> onNotificationEvent(e);
+	private volatile ILoginProvider loginProvider;
 
-	public AuthenticationDispatcher() {
-		super( IChuruataContext.S_CHURUATA_CONTEXT );
-		this.users = new ArrayList<>();
+	private Map<Long, ILoginUser> users;
+	
+	private AuthenticationDispatcher() {
+		super();
+		this.users = new HashMap<>();
 	}
 
-	public static AuthenticationDispatcher getInstance(){
+	public static AuthenticationDispatcher getInstance() {
 		return dispatcher;
 	}
 
-	private void onNotificationEvent( AuthenticationEvent event ) {
-		try {
-			switch( event.getEvent()) {
-			case LOGIN:
-				login(event.getUser());
-				break;
-			case LOGOFF:
-				logout(event.getUser());
-				break;
-			default:
-				break;
-			}
-		} catch (Exception e) {
-			e.printStackTrace();
-		}
-	}
-	
-	public void setLoginProvider(ILoginProvider provider) {
-		provider.addAuthenticationListener(listener);
+	public boolean hasUser(long token) {
+		ILoginUser user = this.users.get(token);
+		return ( user != null);
 	}
 
-	public void unsetLoginProvider(ILoginProvider provider) {
-		provider.removeAuthenticationListener(listener);
+	public void addUser(long token, ILoginUser user) {
+		this.users.put(token, user);
 	}
 
-	public boolean addUser( ILoginUser user) {
-		return this.users.add(user);
+	public ILoginUser getUser(long token) {
+		ILoginUser user = this.users.get(token);
+		return user;
 	}
 
-	private boolean hasLoginUser( ILoginUser user) {
-		return this.users.contains(user);
+	public ILoginUser remove(long token) {
+		ILoginUser user = this.users.remove(token);
+		this.loginProvider.logout( IChuruataContext.S_CHURUATA, user);
+		return user;
+	}
+		
+
+	public ILoginProvider getLoginProvider() {
+		return loginProvider;
 	}
 
-	public ILoginUser getLoginUser( long security) {
-		for( ILoginUser user: users) {
-			if( user.getSecurity() == security )
-				return user;
-		}
-		return null;
+	public void setLoginProvider(ILoginProvider loginProvider) {
+		this.loginProvider = loginProvider;
 	}
 
-	public void logout(ILoginUser user) {
-		this.users.remove(user);
-	}
-	
-	public static void login( ILoginUser user ) {
-		if( dispatcher.hasLoginUser(user))
-			return;
-		dispatcher.addUser(user);
+	public boolean logout(ILoginUser loginUser) {
+		return this.loginProvider.logout(IChuruataContext.S_CHURUATA, loginUser);
 	}
 }

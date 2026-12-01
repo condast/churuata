@@ -6,8 +6,8 @@ import java.util.logging.Logger;
 
 import org.churuata.digital.base.AbstractWizardEntryPoint;
 import org.churuata.digital.base.Dispatcher;
-import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.core.data.ServiceData;
 import org.churuata.digital.core.data.simple.SimpleOrganisationData;
@@ -62,7 +62,7 @@ public class LocationEntryPoint extends AbstractWizardEntryPoint<OrganisationMap
 	@Override
 	protected OrganisationMapBrowser onCreateComposite(Composite parent, int style) {
         mapComposite = new OrganisationMapBrowser( parent, SWT.NONE);
- 		mapComposite.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+ 		mapComposite.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA_CONTEXT );
 		mapComposite.addEditListener(listener);
  		return mapComposite;
 	}

@@ -8,6 +8,7 @@ import org.churuata.digital.base.AbstractWizardEntryPoint;
 import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.core.data.ProfileData;
 import org.churuata.digital.core.rest.IRestPages;
@@ -85,7 +86,7 @@ public class UsersEntryPoint extends AbstractWizardEntryPoint<ContactPersonCompo
 	@Override
 	protected ContactPersonComposite onCreateComposite(Composite parent, int style) {
 		personComposite = new ContactPersonComposite(parent, SWT.NONE );
-		personComposite.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+		personComposite.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA_CONTEXT );
 		personComposite.setLayoutData( new GridData( SWT.FILL, SWT.FILL, true, true ));
 		personComposite.addEditListener( listener);
 		return personComposite;

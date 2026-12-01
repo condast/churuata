@@ -8,8 +8,8 @@ import javax.servlet.http.HttpSession;
 
 import org.churuata.digital.base.AbstractWizardEntryPoint;
 import org.churuata.digital.base.Dispatcher;
-import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.rest.IRestPages;
 import org.churuata.digital.session.SessionStore;
 import org.condast.commons.data.user.AdminData;
@@ -68,7 +68,7 @@ public class EditAdminEntryPoint extends AbstractWizardEntryPoint<AdminWidget, L
 	@Override
 	protected AdminWidget onCreateComposite(Composite parent, int style) {
 		adminWidget = new AdminWidget(parent, SWT.NONE );
-		adminWidget.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+		adminWidget.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA_CONTEXT );
 		adminWidget.setLayoutData( new GridData( SWT.FILL, SWT.FILL, true, true ));
 		adminWidget.addEditListener(listener);
 		return adminWidget;

@@ -16,6 +16,7 @@ Import-Package: org.condast.commons,
  org.condast.commons.jpa.na.profile,
  org.condast.commons.settings,
  org.condast.commons.strings,
+ org.condast.commons.ui.widgets.entry,
  org.condast.js.commons.images
 Export-Package: org.churuata.digital.core,
  org.churuata.digital.core.data,

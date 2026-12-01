@@ -1,250 +1,192 @@
 package org.churuata.digital.http;
 
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.Random;
+import java.util.logging.Logger;
 
+import javax.servlet.Servlet;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
+import org.churuata.digital.base.ApplicationDispatcher;
 import org.churuata.digital.base.AuthenticationDispatcher;
 import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.core.IChuruataContext;
-import org.churuata.digital.session.SessionStore;
-import org.condast.commons.strings.StringStyler;
-import org.condast.commons.strings.StringUtils;
-import org.condast.commons.data.user.IAdmin;
 import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
 import org.condast.commons.jpa.messaging.IHttpRequest.HttpStatus;
-import org.condast.commons.parser.AbstractResourceParser;
+import org.condast.commons.parser.IResourceParser;
+import org.condast.commons.strings.StringStyler;
+import org.condast.commons.strings.StringUtils;
+import org.condast.js.commons.freemarker.IModelListener;
+import org.condast.js.commons.freemarker.ModelEvent;
+import org.condast.js.commons.freemarker.PropertiesModelLoader;
+import org.condast.js.commons.freemarker.TemplateEngine;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.ServiceScope;
+import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletName;
+import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletPattern;
 
+import freemarker.template.TemplateException;
+
+
+@Component(service = Servlet.class,
+           scope=ServiceScope.PROTOTYPE
+)
+@HttpWhiteboardServletName( ActiveServlet.S_SERVLET_NAME )
+@HttpWhiteboardServletPattern(ActiveServlet.S_SERVLET_PATTERN)
 public class ActiveServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
+	protected static final String S_SERVLET_NAME = IChuruataContext.S_CHURUATA + ".active";
+	protected static final String S_SERVLET_PATTERN = "/" + IChuruataContext.S_CHURUATA_ACTIVE + "/*";
+
+	//same as alias in plugin.xml
+	public static final String S_INDYMO = "indymo/";
+	public static final String S_CONTEXT_PATH = S_INDYMO + "index";
+	public static final String S_LOGIN = "Login";
+	public static final String S_LOGOFF = "Logoff";
+
 	public static final String S_RESOURCE_FILE = "/resources/active.html";
 
-	private static final String S_ACCOUNT = "account";
+	private TemplateEngine templateEngine;
 
-	private enum Pages{
-		LOGOFF,
-		PROFILE,
-		ACCEPTANCE,
-		ADMIN;
-
-		@Override
-		public String toString() {
-			return StringStyler.xmlStyleString(name());
-		}
-		
-		public static boolean isValid( String str ) {
-			String test = StringStyler.styleToEnum(str);
-			for( Pages attr: values()) {
-				if( attr.name().equals(test))
-					return true;
-			}
-			return false;
-		}
-		
-		public static Pages getPage( String str ){
-			return Pages.valueOf( StringStyler.styleToEnum(str));
-		}
-	}
-
+	private Logger logger = Logger.getLogger(HomeServlet.class.getName());
 
 	public ActiveServlet() {
 		super();
+		logger.info("STARTING SERVLET: " + this.getClass().getName()); 
+		this.templateEngine = new TemplateEngine( S_SERVLET_NAME );	
+		InputStream inp = this.getClass().getResourceAsStream(IChuruataContext.S_CHURUATA_MODEL);
+		PropertiesModelLoader loader = new PropertiesModelLoader(IChuruataContext.S_CHURUATA, inp );
+		this.templateEngine.addProvider(loader);
+		this.templateEngine.createModel();
 	}
 
 	@Override
-	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {
+	protected void doGet(HttpServletRequest req, HttpServletResponse resp) throws ServletException, IOException {	
+		resp.setContentType("text/html; charset=UTF-8");
 		String tokenstr = req.getParameter(IDomainProvider.Attributes.TOKEN.toAttribute());
-		AuthenticationDispatcher authentication = AuthenticationDispatcher.getInstance();
-		ILoginUser user = null;
 		
 		//either enter through the login entry point, or see if login is attempted through a REST call
 		long token = -1;
+		ILoginUser user = null;
 		if( !StringUtils.isEmpty(tokenstr)) {
 			token = Long.parseLong(tokenstr);
-			Dispatcher dispatcher = Dispatcher.getInstance();
-			IDomainProvider<SessionStore> provider = dispatcher.getDomain(token);
-			if(( provider != null ) && ( provider.getData() != null ))
-				user = provider.getData().getLoginUser();
+			AuthenticationDispatcher dispatcher = AuthenticationDispatcher.getInstance();
+			user = dispatcher.getUser(token);
 		}
 		if( user == null ) {
 			String userstr = req.getParameter( IDomainProvider.Attributes.USER_ID.toAttribute() );
 			String securitystr = req.getParameter( IDomainProvider.Attributes.SECURITY.toAttribute());
-			String domain = IChuruataContext.S_CHURUATA_CONTEXT;
 			if( !StringUtils.isEmpty(userstr) && !StringUtils.isEmpty( securitystr )) {
-				long userId = Long.parseLong(userstr);
-				long security = Long.parseLong( securitystr);
 				Random random = new Random();
 				token = Math.abs( random.nextLong() );
-				user = authentication.getLoginUser(domain, userId, security);
-				if( user != null ) {
-					Dispatcher.createDomain(user);
-				}
 			}
 		}
 		if( user == null ) {
 			resp.setStatus( HttpStatus.UNAUTHORISED.getStatus());
 			return;
 		}
-		Pages active = Pages.PROFILE;
-		FileParser parser = new FileParser( active, token, user );
-		String str =null;
-		try{
-			str = parser.parse( this.getClass().getResourceAsStream(S_RESOURCE_FILE) );
+		logger.info(" Active token: " + token);
+		
+		resp.setContentType("text/html; charset=UTF-8");
+		logger.info("GET: " + this.getClass().getName()); 
+			
+		HttpSession session = req.getSession();
+		this.templateEngine.addListener( new ModelListener(session, token) );
+		this.templateEngine.registerModelListener( "menu", new MenuModelListener( token ) );
+
+		logger.info(this.templateEngine.toString());
+		try (InputStream input = this.getClass().getResourceAsStream( S_RESOURCE_FILE)) {
+			if (input == null)
+				throw new IOException("Template not found");
+
+			templateEngine.process(
+					"/active.html",
+					input,
+					resp.getWriter());
+		} catch (TemplateException e) {
+			e.printStackTrace();
 		}
-		catch( Exception ex ) {
-			ex.printStackTrace();
+		finally {
+			this.templateEngine.clear();
 		}
-		resp.getWriter().write( str );
 	}
 
-	private class FileParser extends AbstractResourceParser{
+	private class MenuModelListener implements IModelListener {
 
-		AuthenticationDispatcher dispatcher = AuthenticationDispatcher.getInstance();
-		
-		private ILoginUser user;
 		private long token;
-		private Pages active;
 		
-		public FileParser(Pages active, long token, ILoginUser user) {
+	    public MenuModelListener(long token) {
 			super();
 			this.token = token;
-			this.user = user;
-			this.active = active;
 		}
 
 		@Override
-		protected String getToken() {
-			return String.valueOf(token);
+	    public void notifyModelEvent(ModelEvent event) {
+
+	        String[] parts = event.getId().split("\\.", 2);
+
+	        if (parts.length != 2) {
+	            event.setValue("");
+	            return;
+	        }
+
+	        String typestr = StringStyler.styleToEnum(parts[0]);
+	        TemplateEngine.MenuItems type = TemplateEngine.MenuItems.valueOf(typestr);
+	        String key = StringStyler.styleToEnum(parts[1]);
+
+	        
+	        switch (type) {
+	        case ITEM:
+	            String entry =IChuruataContext.S_CHURUATA_RAP_ENTRY + "/" + key; 
+	        	ApplicationDispatcher service =
+	                    ApplicationDispatcher.getInstance();
+	            event.setValue(service.hasEntryPoint(key)
+	                    ? TemplateEngine.getMenuItem(StringStyler.firstUpperCaseString( key), entry, token) : "");
+	            break;
+
+	        case FOLDER:
+	            event.setValue("");
+	            break;
+	        case FULL:
+	            if (TemplateEngine.S_MENU_LIST.equals(key))
+	                event.setValue( Dispatcher.createMenu( token ));
+	            break;
+	        default:
+	            event.setValue("");
+	            break;
+	        }
+	    }
+	}
+	private class ModelListener implements IModelListener{
+
+		HttpSession session ;
+		
+		private long token;
+
+		protected ModelListener(HttpSession session, long token) {
+			super();
+			this.token = token;
+			this.session = session;
 		}
 
 		@Override
-		protected String onHandleTitle(String subject, Attributes attr) {
-			String result = null;
-			switch( attr ){
-			case HTML:
-				result = "Churuata Digital";
-				break;
-			case PAGE:
-				result = "Churuata Digital";
-				break;
-			default:
-				break;
-			}
-			return result;
-		}
-
-		@Override
-		protected String onCreateList(String[] arguments) {
-			String domain = IChuruataContext.S_CHURUATA_CONTEXT;
-			IAdmin admin = dispatcher.getAdmin(domain, user);
-			StringBuilder builder = new StringBuilder();
-			for( Pages page: Pages.values()) {
-				StringBuilder href = new StringBuilder();
-				href.append("/churuata/");
-				boolean activePage = active.equals(page); 
-				switch( page ) {
-				case ACCEPTANCE:
-					if( admin == null )
-						break;
-					href.append( page.toString());
-					href.append("?token=" + token + "&select=" + page.toString());
-					builder.append(super.addLink(href.toString(), StringStyler.prettyString( page.name()), activePage));
-					break;
-				case ADMIN:
-					if( admin == null )
-						break;
-					href.append( page.toString());
-					href.append("?token=" + token + "&select=" + page.toString());
-					builder.append(super.addLink(href.toString(), StringStyler.prettyString( page.name()), activePage));
-					break;
-				case LOGOFF:
-					href.append(page.toString());
-					builder.append(super.addLink(href.toString(), StringStyler.prettyString( page.name()), activePage));
-					break;
-				default:
-					href.append( page.toString());
-					href.append("?token=" + token + "&select=" + S_ACCOUNT);
-					builder.append(super.addLink(href.toString(), StringStyler.prettyString( page.name()), activePage));
-					break;
-				}
-			}
-			return builder.toString();
-		}
-
-		@Override
-		protected String onCreateFrame(Attributes attr, String[] arguments) {
-			StringBuilder builder = new StringBuilder();
-			builder.append("/churuata/ready?token=" + token + "&user-id=" + user.getId() + "'");
-			return builder.toString();
-		}
-
-		@Override
-		protected String onHandleLabel(String id, Attributes attr) {
-			String result = null;
-			if( Pages.isValid(id)) {
-				Pages page = Pages.getPage(id);
-				switch( page) {	
-				case LOGOFF:
-					result = page.toString();
-					break;
-				default:
-					result = StringStyler.prettyString(page.name());
-					break;
-				}
-			}
-
-			if( !IDomainProvider.Attributes.isValid(id))
-				return result;
-			switch( IDomainProvider.Attributes.getAttribute(id)) {
-			case USER_ID:
-				result = "user-id=" + user.getId();
-				break;
+		public void notifyModelEvent(ModelEvent event) {
+			String key = StringStyler.styleToEnum( event.getId());
+			switch( IResourceParser.Functions.valueOf(key) ) {
 			case TOKEN:
-				result = "token=" + token;
+				session.setAttribute(IResourceParser.Functions.TOKEN.name(), token);
+				event.setValue(String.valueOf(token));
 				break;
 			default:
 				break;
-			}
-			return result;
-		}
-
-		@Override
-		protected String onCreateLink(String link, String page, String arguments) {
-			String result = null;
-			ILoginUser user = dispatcher.getLoginUser(token);
-			switch( Pages.valueOf(StringStyler.styleToEnum(page))) {
-			case LOGOFF:
-				result = page.toString() + "?"  +
-						ILoginUser.Attributes.USERNAME.name().toLowerCase() + "=" + user.getUserName() + 
-						IDomainProvider.Attributes.TOKEN.name().toLowerCase() + "=" + token;
-				break;
-			case PROFILE:
-				result = page.toLowerCase() + "?"  +
-						ILoginUser.Attributes.USERNAME.name().toLowerCase() + "=" + user.getUserName() + 
-						IDomainProvider.Attributes.TOKEN.name().toLowerCase() + "=" + token;
-				break;
-			default:
-				break;
-			}
-			return result;
-		}
-
-		@Override
-		protected String onHandleApplication() {
-			// TODO Auto-generated method stub
-			return null;
-		}
-
-		@Override
-		protected String onHandleBody(String body, Attributes attr) {
-			// TODO Auto-generated method stub
-			return null;
-		}
+			}			
+		}	
 	}
 }

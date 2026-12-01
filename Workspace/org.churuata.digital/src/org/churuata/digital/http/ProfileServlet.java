@@ -89,8 +89,7 @@ public class ProfileServlet extends HttpServlet {
 				long userId = Long.parseLong(userstr);
 				long security = Long.parseLong( securitystr);
 				Random random = new Random();
-				token = Math.abs( random.nextLong() );
-				user = authentication.getLoginUser(domain, userId, security);
+				token = Math.abs( random.nextLong());
 				if( user != null ) {
 					Dispatcher.createDomain(user);
 				}

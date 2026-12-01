@@ -8,8 +8,8 @@ import java.util.logging.Logger;
 
 import org.churuata.digital.base.AbstractChuruataEntryPoint;
 import org.churuata.digital.base.Dispatcher;
-import org.churuata.digital.base.Entries;
 import org.churuata.digital.base.Entries.Pages;
+import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.core.data.ChuruataOrganisationData;
 import org.churuata.digital.core.data.ProfileData;
 import org.churuata.digital.core.data.ServiceData;
@@ -70,7 +70,7 @@ public class AddServicesEntryPoint extends AbstractChuruataEntryPoint<ChuruataOr
     protected ServiceComposite createComposite(Composite parent) {
         parent.setLayout(new GridLayout( 1, false ));
         servicesComposite = new ServiceComposite( parent, SWT.NONE);
- 		servicesComposite.setData( RWT.CUSTOM_VARIANT, Entries.S_CHURUATA );
+ 		servicesComposite.setData( RWT.CUSTOM_VARIANT, IChuruataContext.S_CHURUATA_CONTEXT );
  		servicesComposite.setLayoutData( new GridData(SWT.FILL, SWT.FILL, true, false));
 		Group group = new Group( parent, SWT.NONE );
 		group.setText("Add Churuata Service");

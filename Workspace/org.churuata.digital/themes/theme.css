@@ -16,12 +16,6 @@
   border: 1px solid #bdbdbd;
 }
 
-Button.delete{
-  background-image: url( "resources/delete-32.png" );
-  background-color: transparent;
-  background-repeat: no-repeat;
-}
-
 Composite{
 	background-color: transparent;
 }
@@ -40,12 +34,22 @@ Composite.wizard-container{
 	padding: 0px;
 }
 
-Composite.churuata{
-	background-color: #0057B7;
+Composite.rap-entry-background {
+    background-color: #3B3B3B;
+}
+
+Group.rap-entry-group {
+    background-color: #F3E5AB;
+    color: #292929;
+}
+
+Group-Label.rap-entry-group {
+    background-color: #F3E5AB;
+    color: #292929;
 }
 
 Composite.highlight{
-	background-color: #FFD700;
+	background-color: #E0FDFE;
 }
 
 Composite.wizard-toolbar{
@@ -76,19 +80,15 @@ Composite.infobox{
 }
 
 Composite.search{
-  background-color: #0057B7;
+  background-color: #004D9D;
 }
 
 Composite.wizard{
-  background-color: #0057B7;
-}
-
-Group.churuata{
-  background-color: #FFD700;
+  background-color: #004D9D;
 }
 
 TabFolder{
-  background-color: #0057B7;
+  background-color: #7092BE;
 }
 
 TabItem{
@@ -98,7 +98,7 @@ TabItem{
 ToolBar{
   font: 15px Verdana, "Lucida Sans", Arial, Helvetica, sans-serif;
   color: white;
-  background-color: #0057B7;
+  background-color: #004D9D;
 }
 
 ToolItem{
@@ -124,41 +124,36 @@ ToolItem:pressed{
 ToolItem:selected{
   color: #1A2F86;
   border: none;
-  background-color: #0057B7;
+  background-color: #004D9D;
   background-image: none;
 }
 
-ToolItem-DropDownIcon:hover,
-ToolItem-DropDownIcon.selected{
-  border: none;
-  background-image: url( "resources/down.png" );
-}
-
 Composite.navigation{
-  background-color: #0057B7;
+  background-color: #004D9D;
 }
 
 Label.navigation{
-  background-color: #0057B7;
+  background-color: #004D9D;
 }
 
 Button[CHECK]{
   background-color: transparent;
 }
 
-Button.churuata{
+Button.arnac{
   background-color: transparent;
   border: none;
 }
 
-Button.navigation{
-  background-image: url( "resources/churuata.png" );
-  background-color: transparent;
+/* SWT Link widgets */
+Link {
+    background-color: transparent;
+    background-image: none;
 }
 
 ToolItem.navigation:selected{
   padding: 8px 8px 8px 8px;
-  background-color: #0057B7;
+  background-color: #004D9D;
 }
 
 Menu.navigation{
@@ -194,6 +189,14 @@ Label{
 	background-color: transparent;
 }
 
+Label.label-error-message {
+    background-color: #F3E5AB;
+    color: #B71C1C;
+    border: 3px solid #D32F2F;
+    border-radius: 8px;
+    padding: 8px 12px;
+}
+
 Label.wizard-title{
   font: 20px Verdana, "Lucida Sans", Arial, Helvetica, sans-serif;
   background-color: transparent;
@@ -218,7 +221,7 @@ Label.pageHeadline{
 Label.search{
 	font: 16px Helvetica, Verdana, sans-serif; 
 	color: white;
-	background-color: #0057B7;
+	background-color: #004D9D;
 }
 
 Label.customLabel{
@@ -252,7 +255,7 @@ Text[MULTI].error{
 }
 
 Text.navigation{
-  background-color: #0057B7;
+  background-color: #004D9D;
   color: white;
 }
 
@@ -262,6 +265,25 @@ Text[MULTI].error:focused{
 }
 
 Text.wizard{
-  background-color: #0057B7;
+  background-color: #004D9D;
   color: white;
+}
+
+/* 1. The canvas on the absolute outside */
+Composite.outside-color {
+  background-color: #FF00FF; /* Magenta */
+}
+
+Group {
+    background-color: #F3E5AB;
+    color: #292929;
+}
+
+Group-Frame {
+    border: 1px solid #8B8064;
+}
+
+Group-Label {
+    background-color: #F3E5AB;
+    color: #292929;
 }

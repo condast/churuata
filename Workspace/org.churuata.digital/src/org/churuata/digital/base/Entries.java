@@ -7,7 +7,6 @@ import org.condast.js.commons.ui.widgets.entry.AbstractEntries;
 
 public class Entries extends AbstractEntries<Entries.Pages>{
 
-	public static final String S_CHURUATA = "churuata";
 	public static final String S_CHURUATA_DIGITAL = "Churuata-Digital";
 
 	public static final String S_PAGE = "page";

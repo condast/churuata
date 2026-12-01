@@ -65,8 +65,12 @@ public class BasicEntryPoint extends AbstractRestEntryPoint<ChuruataOrganisation
 		Dispatcher dispatcher = Dispatcher.getInstance();
 		IConfig config = dispatcher.getConfig();
 		controller = new WebController();
-		controller.setInput(config.getServerContext(), IRestPages.Pages.ORGANISATION.toPath());
-		mapComposite.setInput(config.getServerContext());
+		if( config != null ) {
+			controller.setInput(config.getServerContext(), IRestPages.Pages.ORGANISATION.toPath());
+			mapComposite.setInput(config.getServerContext());
+		}else {
+			logger.warning(IConfig.S_WRN_CONFIG_FILE_NOT_LOADED);
+		}
 		mapComposite.locate();
 		return super.postProcess(parent);
 	}
