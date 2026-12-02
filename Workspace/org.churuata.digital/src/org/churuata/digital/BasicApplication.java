@@ -10,7 +10,6 @@ import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.base.TokenManager;
 import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.entries.BasicEntryPoint;
-import org.churuata.digital.http.RegisterServiceServlet.Pages;
 import org.churuata.digital.session.SessionStore;
 import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.core.AuthenticationEvent;
