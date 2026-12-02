@@ -26,6 +26,7 @@ import org.condast.js.commons.freemarker.IModelListener;
 import org.condast.js.commons.freemarker.ModelEvent;
 import org.condast.js.commons.freemarker.PropertiesModelLoader;
 import org.condast.js.commons.freemarker.TemplateEngine;
+import org.condast.js.commons.token.ITokenManager;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.ServiceScope;
 import org.osgi.service.http.whiteboard.propertytypes.HttpWhiteboardServletName;
@@ -43,13 +44,7 @@ public class ActiveServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
 	protected static final String S_SERVLET_NAME = IChuruataContext.S_CHURUATA + ".active";
-	protected static final String S_SERVLET_PATTERN = "/" + IChuruataContext.S_CHURUATA_ACTIVE + "/*";
-
-	//same as alias in plugin.xml
-	public static final String S_INDYMO = "indymo/";
-	public static final String S_CONTEXT_PATH = S_INDYMO + "index";
-	public static final String S_LOGIN = "Login";
-	public static final String S_LOGOFF = "Logoff";
+	protected static final String S_SERVLET_PATTERN = IChuruataContext.S_CHURUATA_ACTIVE + "/*";
 
 	public static final String S_RESOURCE_FILE = "/resources/active.html";
 
@@ -166,6 +161,7 @@ public class ActiveServlet extends HttpServlet {
 	}
 	private class ModelListener implements IModelListener{
 
+		
 		HttpSession session ;
 		
 		private long token;
@@ -179,7 +175,21 @@ public class ActiveServlet extends HttpServlet {
 		@Override
 		public void notifyModelEvent(ModelEvent event) {
 			String key = StringStyler.styleToEnum( event.getId());
+			if( IResourceParser.Functions.valueOf(key) == null)
+				return;
+			StringBuilder builder = new StringBuilder( );
 			switch( IResourceParser.Functions.valueOf(key) ) {
+			case ENTRY:
+				session.setAttribute(IResourceParser.Functions.TOKEN.name(), token);
+				builder.append(IChuruataContext.S_CHURUATA_RAP_ENTRY);
+				builder.append(ITokenManager.S_TOKEN_ARG);
+				builder.append(String.valueOf(token));
+				builder.append("&");
+				builder.append( IResourceParser.S_PATH);
+				builder.append("=");
+				builder.append( IResourceParser.Functions.ENTRY);
+				event.setValue( builder.toString());
+				break;
 			case TOKEN:
 				session.setAttribute(IResourceParser.Functions.TOKEN.name(), token);
 				event.setValue(String.valueOf(token));

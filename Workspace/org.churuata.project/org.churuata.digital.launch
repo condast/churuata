@@ -27,7 +27,7 @@
     <stringAttribute key="org.eclipse.rap.launch.dataLocation" value="${workspace_loc}/.metadata/.plugins/org.eclipse.rap.tools.launch/org.churuata.digital"/>
     <booleanAttribute key="org.eclipse.rap.launch.developmentMode" value="true"/>
     <booleanAttribute key="org.eclipse.rap.launch.openBrowser" value="true"/>
-    <intAttribute key="org.eclipse.rap.launch.port" value="10080"/>
+    <intAttribute key="org.eclipse.rap.launch.port" value="8080"/>
     <stringAttribute key="org.eclipse.rap.launch.servletPath" value="/churuata"/>
     <intAttribute key="org.eclipse.rap.launch.sessionTimeout" value="0"/>
     <booleanAttribute key="org.eclipse.rap.launch.terminatePrevious" value="true"/>
@@ -89,6 +89,7 @@
         <setEntry value="org.eclipse.persistence.antlr@default:default"/>
         <setEntry value="org.eclipse.persistence.asm@default:default"/>
         <setEntry value="org.eclipse.persistence.core@default:default"/>
+        <setEntry value="org.eclipse.persistence.jpa.jpql@default:default"/>
         <setEntry value="org.eclipse.persistence.jpa@default:true"/>
         <setEntry value="org.eclipse.rap.filedialog@default:default"/>
         <setEntry value="org.eclipse.rap.fileupload@default:default"/>
@@ -142,7 +143,6 @@
         <setEntry value="com.condast.core@default:default"/>
         <setEntry value="nl.martijndwars.webpush@default:default"/>
         <setEntry value="org.churuata.caminantes@default:default"/>
-        <setEntry value="org.churuata.digital.authentication@default:default"/>
         <setEntry value="org.churuata.digital.core@default:default"/>
         <setEntry value="org.churuata.digital.organisation@default:default"/>
         <setEntry value="org.churuata.digital.ui@default:default"/>

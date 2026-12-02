@@ -2,11 +2,13 @@ package org.churuata.digital;
 
 import java.util.concurrent.TimeUnit;
 
+import org.churuata.digital.base.AuthenticationDispatcher;
 import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.session.SessionStore;
 import org.churuata.digital.ui.image.ChuruataImages;
 import org.churuata.digital.ui.map.OrganisationMapBrowser;
 import org.condast.commons.data.latlng.LatLng;
+import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
 import org.condast.commons.project.IConfig;
 import org.condast.commons.strings.StringUtils;
@@ -53,13 +55,13 @@ public class ActiveEntryPoint extends AbstractRestEntryPoint<SessionStore>{
 	protected boolean prepare(Composite parent) {
 		StartupParameters service = RWT.getClient().getService( StartupParameters.class );
 		String tokenstr = service.getParameter( IDomainProvider.Attributes.TOKEN.name().toLowerCase());
-		String user = service.getParameter( IDomainProvider.Attributes.USER_ID.name().toLowerCase());
-		if(StringUtils.isEmpty(user) || StringUtils.isEmpty(tokenstr)) 
+		if(StringUtils.isEmpty(tokenstr)) 
 			return false;
 		
-		//token = Long.parseLong(tokenstr);
-		//userId = Long.parseLong(userstr);
-		return true;
+		long token = Long.parseLong(tokenstr);
+		AuthenticationDispatcher dispatcher = AuthenticationDispatcher.getInstance();
+		ILoginUser user=  dispatcher.getUser(token);
+		return ( user != null );
 	}
 	
 	@Override
@@ -109,7 +111,7 @@ public class ActiveEntryPoint extends AbstractRestEntryPoint<SessionStore>{
 			@Override
 			public void widgetSelected(final SelectionEvent e) {
 				try{
-					RWTUtils.redirect( S_CHURUATA_CREATE);
+					RWTUtils.jump( S_CHURUATA_CREATE);
 				}
 				catch( Exception ex ){
 					ex.printStackTrace();
@@ -128,7 +130,7 @@ public class ActiveEntryPoint extends AbstractRestEntryPoint<SessionStore>{
 			@Override
 			public void widgetSelected(final SelectionEvent e) {
 				try{
-					RWTUtils.redirect( S_CHURUATA_EDIT);
+					RWTUtils.jump( S_CHURUATA_EDIT);
 				}
 				catch( Exception ex ){
 					ex.printStackTrace();
@@ -145,10 +147,8 @@ public class ActiveEntryPoint extends AbstractRestEntryPoint<SessionStore>{
 		Dispatcher dispatcher = Dispatcher.getInstance();
 		IConfig config = dispatcher.getConfig();
 		mapComposite.setInput(config.getServerContext());
-		SessionStore store = super.getData();
-		LatLng selected = store.getSelected();
-		this.btnCreate.setEnabled( selected != null );
-		this.btnEdit.setEnabled( selected != null );
+		this.btnCreate.setEnabled( true);
+		this.btnEdit.setEnabled( true);
 		return true;
 	}
 	

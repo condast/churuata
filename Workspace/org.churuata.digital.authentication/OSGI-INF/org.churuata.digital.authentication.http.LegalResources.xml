@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<scr:component xmlns:scr="http://www.osgi.org/xmlns/scr/v1.4.0" name="org.churuata.digital.authentication.http.LegalResources">
-   <property name="osgi.http.whiteboard.resource.pattern" type="String" value="/churuata.digital/legal/*"/>
-   <property name="osgi.http.whiteboard.resource.prefix" type="String" value="/legal"/>
-   <service>
-      <provide interface="org.churuata.digital.authentication.http.LegalResources"/>
-   </service>
-   <implementation class="org.churuata.digital.authentication.http.LegalResources"/>
-</scr:component>

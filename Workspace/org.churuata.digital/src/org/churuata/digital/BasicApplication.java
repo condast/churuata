@@ -10,12 +10,12 @@ import org.churuata.digital.base.Dispatcher;
 import org.churuata.digital.base.TokenManager;
 import org.churuata.digital.core.IChuruataContext;
 import org.churuata.digital.entries.BasicEntryPoint;
+import org.churuata.digital.http.RegisterServiceServlet.Pages;
 import org.churuata.digital.session.SessionStore;
 import org.condast.commons.data.user.ILoginUser;
 import org.condast.commons.jpa.authentication.core.AuthenticationEvent;
 import org.condast.commons.jpa.authentication.core.IAuthenticationEntryPoint;
 import org.condast.commons.jpa.authentication.core.IAuthenticationListener;
-import org.condast.commons.jpa.authentication.http.IDomainProvider;
 import org.condast.commons.number.NumberUtils;
 import org.condast.commons.strings.StringStyler;
 import org.condast.commons.strings.StringUtils;
@@ -86,8 +86,9 @@ public class BasicApplication implements ApplicationConfiguration {
 				}
 				return entryPoint;
 			}
-
-			//entryPoint = page.getEntryPoint();
+			
+			//Pages page = Pages.getPage(path);
+			entryPoint = new ActiveEntryPoint();
 			if( entryPoint instanceof IDataEntryPoint ) {
 				IDataEntryPoint<SessionStore> ae = (IDataEntryPoint<SessionStore>) entryPoint;
 			}
@@ -107,13 +108,7 @@ public class BasicApplication implements ApplicationConfiguration {
 			case REGISTER:
 			case LOGIN:
 				user = event.getUser();
-				dispatcher.addUser(token, user);
-				
-				Dispatcher d = Dispatcher.getInstance();
-				IDomainProvider<SessionStore> dp = d.getDomain(user.getId(), user.getSecurity());
-				if( dp == null )
-					break;
-				token = dp.getToken();
+				dispatcher.addUser(token, user);				
 				next = ( user == null )?IChuruataContext.S_CHURUATA_HOME_URL: IChuruataContext.S_CHURUATA_ACTIVE_URL;
 				next += TokenManager.S_TOKEN_ARG + token;
 				logger.info("Redirecting; " + next );

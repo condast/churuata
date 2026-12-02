@@ -12,12 +12,12 @@ public interface IChuruataContext {
 	public static final String S_CHURUATA_HOME = S_CHURUATA_CONTEXT + "/home";
 	public static final String S_CHURUATA_HOME_URL = "/" + S_CHURUATA_HOME;
 	
-	public static final String S_CHURUATA_ACTIVE = S_CHURUATA + "/active";
+	public static final String S_CHURUATA_ACTIVE = S_CHURUATA_CONTEXT + "/active";
 	public static final String S_CHURUATA_ACTIVE_URL = "/" + S_CHURUATA_ACTIVE;
 
 	public static final String S_CHURUATA_RESOURCE = "churuata-resource";
 
-	public static final String S_CHURUATA_RAP_ENTRY = "/" + S_CHURUATA + "-entry";
+	public static final String S_CHURUATA_RAP_ENTRY = S_CHURUATA + "-entry/rap";
 	public static final String S_CHURUATA_RAP_ENTRY_FILTER = S_CHURUATA_RAP_ENTRY +"/*";
 
 	public static final String S_CHURUATA_MODEL = "/resources/ChuruataModel.properties";
