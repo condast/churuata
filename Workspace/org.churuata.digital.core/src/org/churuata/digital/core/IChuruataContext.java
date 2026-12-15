@@ -21,6 +21,9 @@ public interface IChuruataContext {
 	public static final String S_CHURUATA_RAP_ENTRY_FILTER = S_CHURUATA_RAP_ENTRY +"/*";
 
 	public static final String S_CHURUATA_MODEL = "/resources/ChuruataModel.properties";
+	String S_CHURUATA_DIGITAL = "Churuata-Digital";
+	String S_CHURUATA_RESOURCES = "/resources/index.html";
+	String S_HOME = "churuata";
 
 
 }

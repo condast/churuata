@@ -17,7 +17,10 @@ Import-Package: org.condast.commons,
  org.condast.commons.settings,
  org.condast.commons.strings,
  org.condast.commons.ui.widgets.entry,
- org.condast.js.commons.images
+ org.condast.js.commons.images,
+ org.condast.js.commons.rwt,
+ org.condast.js.commons.ui.widgets.entry,
+ org.eclipse.rap.rwt.application;version="[3.29.0,4.0.0)"
 Export-Package: org.churuata.digital.core,
  org.churuata.digital.core.data,
  org.churuata.digital.core.data.simple,

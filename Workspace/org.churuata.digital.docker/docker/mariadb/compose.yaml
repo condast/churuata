@@ -1,0 +1,32 @@
+name: waterdiertjes-mariadb
+
+services:
+  mariadb:
+    image: mariadb:11.8
+    container_name: waterdiertjes-mariadb
+    restart: unless-stopped
+
+    environment:
+      MARIADB_ROOT_PASSWORD: ${MARIADB_ROOT_PASSWORD:?Required}
+
+    ports:
+      - "127.0.0.1:13306:3306"
+
+    networks:
+      - condast-network
+
+    volumes:
+      - waterdiertjes-data:/var/lib/mysql
+
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  waterdiertjes-data:
+
+networks:
+  condast-network:
+    external: true

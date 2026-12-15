@@ -30,7 +30,7 @@ public class AuthenticationDispatcher extends AbstractLoginClient{
 
 	private void onNotificationEvent( AuthenticationEvent event ) {
 		try {
-			switch( event.getEvent()) {
+			switch( event.getRequest()) {
 			case LOGIN:
 				login(event.getUser());
 				break;

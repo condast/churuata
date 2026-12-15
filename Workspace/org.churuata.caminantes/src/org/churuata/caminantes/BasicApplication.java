@@ -5,13 +5,21 @@ import java.util.Map;
 
 import org.churuata.caminantes.entries.BannerEntryPoint;
 import org.churuata.caminantes.entries.BasicEntryPoint;
+import org.condast.js.commons.rap.NamedApplicationConfiguration;
 import org.eclipse.rap.rwt.application.Application;
-import org.eclipse.rap.rwt.application.ApplicationConfiguration;
 import org.eclipse.rap.rwt.application.Application.OperationMode;
 import org.eclipse.rap.rwt.client.WebClient;
+import org.osgi.service.component.annotations.Component;
 
 
-public class BasicApplication implements ApplicationConfiguration {
+//Workaround to enable access in Karaf
+@Component(
+	    name = "contribution",
+	    service = NamedApplicationConfiguration.class,
+	    property = {
+	    		 "contextName=wph2017"
+})
+public class BasicApplication implements NamedApplicationConfiguration {
 
 	public static final String S_CHURUATA_VARIANT = "churuata";
 

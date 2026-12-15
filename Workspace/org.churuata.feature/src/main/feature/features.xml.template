@@ -4,7 +4,6 @@
         <bundle>mvn:org.churuata/org.churuata.digital.core/1.0.0-SNAPSHOT</bundle>
         <bundle>mvn:org.churuata/org.churuata.digital.ui/1.0.0-SNAPSHOT</bundle>
         <bundle>mvn:org.churuata/org.churuata.rest/1.0.0-SNAPSHOT</bundle>
-        <bundle>mvn:org.churuata/org.churuata.digital.authentication/1.0.0-SNAPSHOT</bundle>
         <bundle>mvn:org.churuata/org.churuata.digital.organisation/1.0.0-SNAPSHOT</bundle>
         <bundle>mvn:org.churuata/org.churuata.caminantes/1.0.0-SNAPSHOT</bundle>
     </feature>

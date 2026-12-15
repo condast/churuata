@@ -1,0 +1,25 @@
+services:
+  karaf:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    image: wph/karaf:4.4.12-equinox
+    container_name: wph-karaf
+
+	ports:
+	- "127.0.0.1:18102:8101"
+	- "127.0.0.1:18182:8181"
+    networks:
+      - condast-network
+
+    volumes:
+      - ./settings.xml:/opt/apache-karaf/etc/condast-maven-settings.xml:ro
+      - ./users.properties:/opt/apache-karaf/etc/users.properties:ro
+
+    restart: unless-stopped
+    stop_grace_period: 60s
+
+networks:
+  condast-network:
+    external: true

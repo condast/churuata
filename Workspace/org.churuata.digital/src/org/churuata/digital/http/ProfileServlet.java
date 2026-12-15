@@ -91,7 +91,7 @@ public class ProfileServlet extends HttpServlet {
 				Random random = new Random();
 				token = Math.abs( random.nextLong());
 				if( user != null ) {
-					Dispatcher.createDomain(user);
+					Dispatcher.createDomain("TEST", user);
 				}
 			}
 		}

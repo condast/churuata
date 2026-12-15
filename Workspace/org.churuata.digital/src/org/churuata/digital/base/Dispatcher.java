@@ -122,10 +122,6 @@ public class Dispatcher {
 		return builder.toString();
 	}
 
-	public static boolean redirect( Entries.Pages page, long token ) {
-		return redirect( page.toPath(), token );
-	}
-
 	public static boolean redirect( String path, long token ) {
 		if( token < 0 )
 			return false;
@@ -133,14 +129,6 @@ public class Dispatcher {
 		session.setAttribute( IDomainProvider.Attributes.TOKEN.name(), token);
 		path +="&token=" + token;
 		return RWTUtils.redirect( path );
-	}
-
-	public static boolean jump( Entries.Pages page, long token ) {
-		if( token < 0 )
-			return false;
-		HttpSession session = RWT.getUISession().getHttpSession();
-		session.setAttribute( IDomainProvider.Attributes.TOKEN.name(), token);
-		return RWTUtils.redirect( page.toPath()  + "?" + IDomainProvider.Attributes.TOKEN.name().toLowerCase() + "=" + token );
 	}
 
 	public static void jump( String path, long token ) {
@@ -164,10 +152,10 @@ public class Dispatcher {
 	 * @param path
 	 * @return
 	 */
-	public static String getPath( String login, String domain, long token, String path ) {
+	public static String getPath( String page, String login, String domain, long token, String path ) {
 		return login.toLowerCase() + "?" + IDomainProvider.Attributes.TOKEN.name().toLowerCase() + "=" + token +
 				 "&" +IDomainProvider.Attributes.DOMAIN.name().toLowerCase() + "=" + domain +
-				 "&" + Entries.Pages.ACTIVE.name().toLowerCase() + "=" + path;
+				 "&" + page + "=" + path;
 	}
 
 	/**
@@ -177,10 +165,10 @@ public class Dispatcher {
 	 * @param active
 	 * @return
 	 */
-	public static IDomainProvider<SessionStore> createDomain( ILoginUser user ) {
+	public static IDomainProvider<SessionStore> createDomain( String page, ILoginUser user ) {
 		Random random = new Random();
 		long token = Math.abs( random.nextLong() );
-		IDomainProvider<SessionStore> domain = dispatcher.createDomain( IChuruataContext.S_CHURUATA, token, Entries.Pages.ACTIVE.name().toLowerCase());
+		IDomainProvider<SessionStore> domain = dispatcher.createDomain( IChuruataContext.S_CHURUATA, token, page);
 		domain.getData().setLoginUser(user);
 		return domain;
 	}
@@ -192,10 +180,10 @@ public class Dispatcher {
 	 * @param active
 	 * @return
 	 */
-	public static IDomainProvider<SessionStore> createDomain() {	
+	public static IDomainProvider<SessionStore> createDomain( String page ) {	
 		Random random = new Random();
 		long token = Math.abs( random.nextLong() );
-		return dispatcher.createDomain( IChuruataContext.S_CHURUATA , token, Entries.Pages.ACTIVE.name().toLowerCase());
+		return dispatcher.createDomain( IChuruataContext.S_CHURUATA , token, page);
 	}
 
 	public static IDomainProvider<SessionStore> getDomainProvider( StartupParameters service ) {

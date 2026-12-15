@@ -1,0 +1,4 @@
+/bin/**/env/*
+
+/docker/mariadb/.env
+/docker/karaf/users.properties

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<settings xmlns="http://maven.apache.org/SETTINGS/1.1.0">
+    <servers>
+        <server>
+            <id>cloud-snapshots</id>
+            <username>karaf-reader</username>
+            <password>Kl00st3rtu1n@2012</password>
+        </server>
+        <server>
+            <id>cloud-releases</id>
+            <username>karaf-reader</username>
+            <password>Kl00st3rtu1n@2012</password>
+        </server>
+    </servers>
+</settings>

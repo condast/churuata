@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<features
+    xmlns="http://karaf.apache.org/xmlns/features/v1.4.0"
+    name="${karaf.master.feature}">
+
+    <!-- Existing RAP features repository. The repositories always follow the bundle or artifact names -->
+    <repository>
+        mvn:org.condast.commons/org.condast.commons.rap3.features/1.0.0-SNAPSHOT/xml/features
+    </repository>
+    <!-- JPA target -->
+    <repository>
+        mvn:org.condast.commons.jpa/org.condast.commons.jpa.target/1.0.0-SNAPSHOT/xml/features
+    </repository>
+    <repository>
+        mvn:org.condast.commons/org.condast.commons.feature/1.0.0-SNAPSHOT/xml/features
+    </repository>
+    <repository>
+        mvn:org.condast.js/org.condast.js.feature/1.0.0-SNAPSHOT/xml/features
+    </repository>
+    <repository>
+        mvn:org.condast.commons.jpa/org.condast.commons.jpa.feature/1.0.0-SNAPSHOT/xml/features
+    </repository>
+    <repository>
+        mvn:com.condast/com.condast.feature/1.0.0-SNAPSHOT/xml/features
+    </repository>
+    <repository>
+        mvn:org.churuata/org.churuata.feature/${revision}/xml/features
+    </repository>
+        
+    <!-- Add the Nexus URLs for the application repositories -->
+    <!-- For example: Covaid, Indymo and other applications -->
+
+    <feature name="${karaf.master.feature}" version="${project.version}">
+
+        <!-- Shared infrastructure -->
+        <feature version="${rap.version}">org.condast.commons.rap3.features</feature>
+        <feature>org.condast.commons.jpa.target</feature>
+        
+        <!--  CONDAST base features -->
+        <feature>org.condast.commons</feature>
+        <feature>org.condast.js</feature>
+        <feature>org.condast.commons.jpa</feature>
+        
+        <!-- Application features: use their actual feature names -->
+        <feature>com.condast</feature>
+        <feature>org.churuata</feature>
+    </feature>
+
+</features>

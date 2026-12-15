@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+                        https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+  <!-- Link to the parent pom -->
+  <parent>
+      <groupId>org.churuata</groupId>
+      <artifactId>org.churuata.parent</artifactId>
+      <version>${revision}</version>
+      <relativePath>../org.churuata.project</relativePath>
+  </parent>
+
+    <artifactId>org.churuata.digital.docker</artifactId>
+    <packaging>pom</packaging>
+
+    <name>org.churuata.digital.docker</name>
+
+	<profiles>
+	    <profile>
+	        <id>local-deploy</id>
+	        <build>
+	            <plugins>
+	                <plugin>
+	                    <groupId>org.codehaus.mojo</groupId>
+	                    <artifactId>exec-maven-plugin</artifactId>
+	                    <executions>
+	                        <execution>
+	                            <id>launch-local-karaf</id>
+	                            <phase>deploy</phase>
+	                            <goals>
+	                                <goal>exec</goal>
+	                            </goals>
+	                            <configuration>
+	                                <executable>powershell.exe</executable>
+	                                <workingDirectory>${project.basedir}</workingDirectory>
+	                                <arguments>
+	                                    <argument>-NoProfile</argument>
+	                                    <argument>-ExecutionPolicy</argument>
+	                                    <argument>Bypass</argument>
+	                                    <argument>-File</argument>
+	                                    <argument>${project.basedir}/scripts/launch-karaf.ps1</argument>
+	                                    <argument>-KarafHome</argument>
+	                                    <argument>${karaf.home}</argument>
+	                                </arguments>
+	                            </configuration>
+	                        </execution>
+	                    </executions>
+	                </plugin>
+	            </plugins>
+	        </build>
+	    </profile>
+	</profiles>
+</project>

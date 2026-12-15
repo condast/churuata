@@ -11,7 +11,6 @@ import javax.servlet.http.HttpSession;
 
 import org.condast.commons.strings.StringStyler;
 import org.condast.commons.strings.StringUtils;
-import org.churuata.digital.base.Entries;
 import org.condast.commons.jpa.authentication.http.IDomainProvider;
 import org.condast.commons.jpa.messaging.IHttpRequest.HttpStatus;
 import org.condast.commons.parser.AbstractResourceParser;
@@ -49,9 +48,9 @@ public class RegisterServiceServlet extends HttpServlet {
 			return Pages.valueOf( StringStyler.styleToEnum(str));
 		}
 		
-		public static String toHref( Pages page ) {
-			return Entries.Pages.REGISTER_SERVICE.toPath() + "?select=" + page.toString();
-		}
+		//public static String toHref( Pages page ) {
+		//	return Entries.Pages.REGISTER_SERVICE.toPath() + "?select=" + page.toString();
+		//}
 	}
 
 	public RegisterServiceServlet() {
